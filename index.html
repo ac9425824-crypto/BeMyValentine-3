@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Be My Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(45deg,#ff9a9e,#fecfef);
+  font-family: 'Comic Sans MS', cursive;
+  overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh);}
+  100% {transform: translateY(-10vh);}
+}
+
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+h2 {
+  color: #ff4d6d;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: grey;
+  color: white;
+  position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9bce08.mp3?filename=romantic-love-11786.mp3" type="audio/mp3">
+</audio>
+
+<div class="box" id="box">
+  <h2>Dharampatni 💕<br>Will you be my Valentine? 😍</h2>
+  <button class="yes" onclick="yes()">Yes 💖</button>
+  <button class="no" onmouseover="moveNo()" id="noBtn">No 😜</button>
+</div>
+
+<script>
+function yes(){
+  document.getElementById("box").innerHTML =
+  "<h2>YAYYYY 😍💖<br>Thank you Dharampatni!! 💕<br>I’ll love you till eternity, my Dharampatni 😘🌹</h2>";
+}
+
+/* No button runs away */
+function moveNo(){
+  let btn = document.getElementById("noBtn");
+  btn.style.top = Math.random()*80 + "%";
+  btn.style.left = Math.random()*80 + "%";
+}
+
+/* Floating hearts */
+setInterval(()=>{
+  let heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"%";
+  heart.style.fontSize=(20+Math.random()*20)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
